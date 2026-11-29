@@ -12,6 +12,18 @@ Open-source Codex skills for small, durable workflows.
 - `wrap-up`: closes a long agent session without losing its context: the handoff where the folder keeps its state, corrections turned into rules, a project memory, what is unpushed or waiting, and the line that starts the next session.
 - `draft-message`: writes a mail or chat message in the user's name (Dutch or English) with the checks drafts fail on: channel, what the recipient can know, the sender's role, facts with their source, recomputed numbers, never sent. The sender's own voice is a file of their own that their agent rules name; its Outlook web steps are in `references/`, and `hooks/` has an optional Claude Code hook that loads it when a prompt asks for a message.
 
+## What is not Markdown
+
+A skill is Markdown that an agent reads; two carry a small program beside it:
+
+- `notetaker/scripts/doc_check.py` (Python, standard library only, tests in `scripts/tests/`): checks a repository's
+  docs against the documentation model (sizes, links, every page reachable, one open list), configured by the
+  repository's `docs-check.toml`. Repositories run it from their commit check and nightly tests, so a change to it
+  changes what they accept: run `python3 -m unittest discover -s notetaker/scripts/tests` before pushing.
+- `draft-message/hooks/prompt-trigger.sh`: the optional Claude Code hook above.
+
+Python's caches are ignored (`.gitignore`); nothing generated is committed.
+
 ## Use
 
 Install or copy the skill folders into your Codex skills directory, then invoke them as `$notetaker`, `$repo-starter`, `$safe-yeet`, `$decision-lenses`, `$lean-engineering`, `$wrap-up` or `$draft-message`.
