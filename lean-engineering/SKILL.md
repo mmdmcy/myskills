@@ -1,13 +1,15 @@
 ---
 name: lean-engineering
-description: An engineering philosophy for designing, building, reviewing and refactoring any software (products, internal tools, client work). Use before planning a feature, when choosing between approaches or dependencies, when reviewing what was built, and before shipping. Fast, lean, KISS, Unix-style small parts that snap together like Lego, generic and reusable, secure by default, a seamless developer experience.
+description: An engineering philosophy for designing, building, reviewing and refactoring any software (products, internal tools, client work). Use before planning a feature, when choosing between approaches or dependencies, when reviewing what was built, and before shipping. Fast, lean, KISS, Unix-style small parts that snap together like Lego, generic and reusable, secure by default, private, built for the long term, a seamless developer experience.
 ---
 
 # Lean engineering
 
 Build things an enterprise could adopt and a single person can understand.
 When a choice is unclear, pick the option that is smaller, simpler, safer and
-more general, and say why in one sentence.
+more general, and say why in one sentence. Build for years, not for today:
+prefer what stays cheap to run, change and remove later over what is quick
+now, and fix a problem at its cause once rather than patching it again.
 
 ## The rules
 
