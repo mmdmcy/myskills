@@ -1,6 +1,6 @@
 ---
 name: lean-engineering
-description: An engineering philosophy for designing, building, reviewing and refactoring any software (products, internal tools, client work). Use before planning a feature, when choosing between approaches or dependencies, when reviewing what was built, and before shipping. Fast, lean, KISS, Unix-style small parts that snap together like Lego, generic and reusable, secure by default, private, built for the long term, a seamless developer experience.
+description: An engineering philosophy for designing, building, reviewing and refactoring any software (products, internal tools, client work). Use before planning a feature, when choosing between approaches or dependencies, when reviewing what was built, and before shipping. Fast, lean, KISS, Unix-style small parts that snap together like Lego, generic and reusable, secure by default, private, AI-neutral and documented in plain Markdown, built for the long term, a seamless developer experience.
 ---
 
 # Lean engineering
@@ -86,7 +86,12 @@ now, and fix a problem at its cause once rather than patching it again.
 10. **Organized and documented.** One decision record per real decision
     (context, decision, consequences). The written state (handbook, runbook)
     is updated in the same change. Clear names, consistent idioms, code that
-    reads like its surroundings.
+    reads like its surroundings. Everything is written down in plain
+    Markdown in the repository (`AGENTS.md`, `README.md`, `docs/`), readable
+    alike by a person and by any AI tool; nothing lives only in one agent's
+    own memory, settings or folder. AI-neutral: no feature, check or safety
+    rests on one AI tool's mechanism or permission system; such a tool's
+    settings may help, never stand in for the product's own boundaries.
 
 11. **Features, not one-offs.** A check or chore done by hand once (which
     versions run where, what an advisory touches, whether two devices
