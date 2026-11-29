@@ -156,7 +156,9 @@ now, and fix a problem at its cause once rather than patching it again.
 - CLI and GUI both done, `--format json` works, help text and examples.
 - Measured footprint where it runs all the time.
 - Docs and decision record updated; nothing personal in product code.
-- Commits as the owner, without AI attribution lines.
+- Commits as the owner, without AI attribution lines, and written in the
+  owner's own voice: a commit never names or quotes the owner as if someone
+  else did the work.
 
 ## Reviewing what exists
 
