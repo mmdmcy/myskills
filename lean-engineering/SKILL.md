@@ -32,9 +32,14 @@ now, and fix a problem at its cause once rather than patching it again.
    that comes back is fixed there, never by one more name in a caller's
    own copy.
 
-4. **Lean and fast.** Few dependencies: write small, well-specified parts
-   in-house; use the operating system's own tools when they are proven;
-   take libraries only for foundations and cryptography. No background
+4. **Lean and fast.** Zero third-party dependencies wherever it can be
+   done: the language's standard library and the operating system's proven
+   tools first, a small well-specified part written in-house before a
+   package. A third-party library only where writing it would be less safe
+   (cryptography the standard library lacks): the most audited one, pinned,
+   with the reason written down. Every dependency is a future stream of
+   advisories and updates; a stack that needs fewer is chosen over one that
+   needs more. No background
    process that does not earn its memory. Measure (RAM, CPU, disk, power,
    latency) instead of guessing, and write the numbers down. Contact an
    outside service only when a local fact says something changed (a new
