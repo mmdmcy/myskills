@@ -18,6 +18,7 @@ docs/ is linked from somewhere. A `docs-check.toml` in the root may set:
     index = "docs/handbook.md"          # 200 lines
     roots = ["agents/AGENTS.md"]         # also loaded every session: 150 lines
     open_list = "../fleet/OPEN.md"       # 110 lines; only open list
+    open_limit = 0                       # the open list's line cap (0: none)
     skip = ["docs/archive/", "docs/decisions/", "docs/reports/"]
     no_limit = ["docs/changelog.md"]
     [[covers]]                           # every name the command prints
@@ -384,10 +385,11 @@ def check(root, config, fix=False, fixed=None, staged=False, today=None):
     # check (2026-11-04: one long list failed three repositories' tests).
     if open_list and (root / open_list).resolve().is_relative_to(root.resolve()):
         path = (root / open_list).resolve()
-        if path.exists():
+        limit = config.get("open_limit", LIMITS["open"])
+        if path.exists() and limit:
             count = len(path.read_text(errors="replace").splitlines())
-            if count > LIMITS["open"]:
-                found.append((open_list, f"{count} lines, over the open list's limit of {LIMITS['open']}: move detail to a page and keep one line with a link"))
+            if count > limit:
+                found.append((open_list, f"{count} lines, over the open list's limit of {limit}: move detail to a page and keep one line with a link"))
     for cover in config.get("covers", []):
         doc = root / cover["file"]
         try:

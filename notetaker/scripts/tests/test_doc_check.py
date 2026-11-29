@@ -69,6 +69,14 @@ class DocCheckTest(unittest.TestCase):
         found, notices, triggers = doc_check.check(self.root, {"skip": ["docs/"]}, today=TODAY)
         self.assertEqual((found, notices, triggers), ([], [], []))
 
+    def test_open_limit(self):
+        long_list = "# Open\n" + "- item\n" * 120
+        write(self.root, {"AGENTS.md": "# Repo\n", "OPEN.md": long_list})
+        self.assertIn("OPEN.md", findings(self.root, {"open_list": "OPEN.md"})[0])
+        self.assertIn("OPEN.md", findings(self.root, {"open_list": "OPEN.md", "open_limit": 100})[0])
+        self.assertNotIn("OPEN.md", findings(self.root, {"open_list": "OPEN.md", "open_limit": 200})[0])
+        self.assertNotIn("OPEN.md", findings(self.root, {"open_list": "OPEN.md", "open_limit": 0})[0])
+
     def test_reach_whole_repository_with_patterns(self):
         write(self.root, {
             "AGENTS.md": "# Repo\n\n- `apps/<app>/README.md`: one app\n- `docs/guide-*.md`: guides\n",
