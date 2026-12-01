@@ -52,6 +52,12 @@ now, and fix a problem at its cause once rather than patching it again.
    machines, names, addresses, prices or paths. Those live in that owner's
    private config or fleet repository, which the product reads. Ask: would
    another company be able to use this unchanged?
+   Reusable by default, without being asked: a check, hook, script, template
+   or rule that one repository needs is built where every repository can
+   use it (a shared tool or skill), switched on and configured per
+   repository by a settings file, and off where it is not configured. A
+   new repository gets it from its starter, not by copying. Code that
+   works for one repository only is the exception, and says why.
 
 6. **Secure by default.** Least privilege; keys made on the device that
    uses them and never moved; no shared secret that unlocks everything;
@@ -124,6 +130,8 @@ now, and fix a problem at its cause once rather than patching it again.
   design, layout and colours; a redesign happens only when asked for in so
   many words. A brief to another agent says so too.
 - Which module does it belong to, and can that module be switched off?
+- Will the next repository need this too? Then it is built once, shared,
+  and configured per repository.
 - What does it cost to run (memory, CPU, processes, network, money)?
 - What is the attack surface, and who could misuse it?
 - Is anything in it specific to one person or machine?
