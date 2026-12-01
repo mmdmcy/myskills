@@ -96,7 +96,8 @@ The order of work, step by step, is in [references/order-of-work.md](references/
 - Brief a subagent with the goal, the request and its date, what exists already, the rules (author, one git command per call, push or not, devices off limits) and what to report.
   Check its report against the real thing before merging.
 - One task per git worktree.
-  Once its work is merged, remove the worktree, its branch's build output and caches.
+  Once its work is merged, remove the worktree, its branch, its build output and caches: nothing of a finished task is left hanging.
+  Work that stops unmerged gets a line in the open list naming its branch, or its branch goes once its owner drops it.
   Fast-forward a main checkout that a push from elsewhere left behind, the same turn.
 - Take new releases of packages only after they have aged, against freshly published malware.
   A release that fixes a known vulnerability is taken at once from the official source.
