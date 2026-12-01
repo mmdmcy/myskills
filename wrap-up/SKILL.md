@@ -14,7 +14,7 @@ assumption instead).
 Write down, in this order:
 
 - what the user asked, in order, and what was delivered and verified (say what was checked
-  and what was not);
+  and what was not), each piece of work as a 5W+1H (step 5);
 - decisions made, and who made them (the user, a colleague, you);
 - what is unfinished, and the exact next step for each item;
 - what waits on the user: drafts to send, pushes to approve, questions a colleague must answer,
@@ -57,13 +57,7 @@ those. If the folder has no such place, add a dated section `## Where things sta
 to its `AGENTS.md`, or create `HANDOFF.md` when there is none. Open items go to the owner's one
 open list, not into the handoff.
 
-**Every change gets a 5W+1H record** in the place the folder keeps its changes (a changelog, a
-"Wijzigingen" section, a logbook): **who** (who asked, who did it, who approved), **what**
-(the change itself, and what was delivered), **when** (date and time of each step: asked, made,
-put live, sent), **where** (files, systems, links, folders), **why** (the request, in the
-user's or requester's own words), and **how** (the method, what was tested and how, what was
-not). A small fix after a delivery and a file tidy-up get their own record too, not a line
-inside another one. Check each record against what was actually done before writing it.
+The handoff carries the same 5W+1H of each piece of work as the report (step 5).
 
 The corrections from step 1 become one-line rules in the folder's `AGENTS.md` (its rules
 section), so the next session does not repeat the mistake. A new rules file is always
@@ -95,7 +89,18 @@ about how you work is a rule in the folder's `AGENTS.md` or in the skill that ow
 
 Reply with these headings and nothing else:
 
-- **Done** (verified) and **Done, not verified**
+- **Done** (verified) and **Done, not verified**: each piece of work of the session as a
+  5W+1H, one block per piece (a small fix after a delivery and a file tidy-up are pieces of
+  their own):
+  - **Who**: who asked, who did it, who approved or sent it;
+  - **What**: the change and what was delivered;
+  - **When**: date and time of each step (asked, made, put live, sent);
+  - **Where**: files, systems, links, folders;
+  - **Why**: the request, in the user's or requester's own words;
+  - **How**: the method, what was tested and how, and what was not.
+
+  Check each block against what was actually done before writing it (2026-12-01: "document
+  the 5 W questions so why what where etc and the how too so 5W+1H in /wrap up").
 - **Open** (with the next step each)
 - **Waiting on you**
 - **Where it is written** (file paths), and **Files put in place** (each file moved or copied into the project, from where to where, and any duplicate left for the user to remove)
