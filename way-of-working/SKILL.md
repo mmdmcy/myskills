@@ -54,6 +54,9 @@ The order of work, step by step, is in [references/order-of-work.md](references/
 - Never edit the agent's own permission settings.
 - Never make a release or a repository public without the owner's approval.
 - Never write what identifies the owner or the owner's things when it is not needed: "a phone", not its make.
+- Never put the owner in a public repository: no name or nickname, devices, network, employer or the owner's words, in files, test data, commit messages or a skill's references.
+  A skill that needs the owner's details reads a private file the owner's own rules name.
+  A push check that refuses those words for a public host catches what slips through; a refusal is fixed by rewording, never by taking a word off its list.
 - Never pick a paid or outside service where a self-hosted one does the job.
   A purchase is one option, with its price.
 - Never test on a device the owner has not named for testing.
