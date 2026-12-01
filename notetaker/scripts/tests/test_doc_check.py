@@ -91,6 +91,49 @@ class DocCheckTest(unittest.TestCase):
         found, _, _ = findings(self.root, {"reach": ["docs/"]})
         self.assertEqual(found, ["docs/guide-one.md"])
 
+    def test_reach_from_a_map(self):
+        write(self.root, {
+            "docs/README.md": "# Map\n\n[Guide](guide.md) and [the web](https://example.com/x.md)\n",
+            "docs/guide.md": "# Guide\n\nBack to [the map](README.md#top); `docs/part.md`\n",
+            "docs/part.md": "# Part\n",
+            "docs/island-a.md": "# A\n\n[B](island-b.md)\n",
+            "docs/island-b.md": "# B\n\n[A](island-a.md)\n",
+        })
+        self.assertEqual(findings(self.root, {"reach": ["docs/"]})[0], [])
+        found, _, _ = findings(self.root, {"reach": ["docs/"], "reach_from": "docs/README.md"})
+        self.assertEqual(sorted(found), ["docs/island-a.md", "docs/island-b.md"])
+
+    def test_indexes(self):
+        write(self.root, {
+            "docs/decisions/README.md": "# Register\n\n- [0001](0001-a.md)\n- [0002](0002-b.md#context)\n- [template](TEMPLATE.md)\n0003-c.md is named, not linked.\n",
+            "docs/decisions/0001-a.md": "# 0001\n", "docs/decisions/0002-b.md": "# 0002\n",
+            "docs/decisions/TEMPLATE.md": "# NNNN\n", "docs/decisions/old/0000-x.md": "# 0000\n",
+        })
+        self.assertEqual(findings(self.root, {"indexes": ["docs/decisions/README.md"]})[0], [])
+        write(self.root, {"docs/decisions/0003-c.md": "# 0003\n", "docs/decisions/0002-b-addenda.md": "# 0002 addenda\n"})
+        found, _, _ = doc_check.check(self.root, {"reach": [], "indexes": ["docs/decisions/README.md", "docs/x/README.md"]}, today=TODAY)
+        self.assertEqual([m for _, m in found], ["does not link 0002-b-addenda.md", "does not link 0003-c.md", "missing: an index named under indexes"])
+
+    def test_commands(self):
+        write(self.root, {
+            "commands.txt": "health\ntweaks vault\n",
+            "docs/guide.md": "# Guide\n\nRun `tool health -d D`, then `tool gone --all`.\n"
+                             "An account: `sudo -u tool sh`; prose: `tool: on D, tool for Windows`; `sudo tool vault`.\n"
+                             "```sh\ntool tweaks -d D   # then tool gone\ntool.exe vanished\nx && tool health\n```\n",
+            "docs/decisions/0001-a.md": "# 0001\n\n`tool gone` was a command then.\n",
+            "docs/old.md": "# Old\n\n> Out of date: `tool gone` was removed.\n\n`tool gone --all`\n",
+            "docs/late.md": "# Late\n" + "\n" * 10 + "> Out of date: too far down.\n`tool gone`\n",
+        })
+        config = {"command_prefix": "tool", "commands_from": "commands.txt", "history": ["docs/decisions/"]}
+        found, _, _ = doc_check.check(self.root, {"reach": [], **config}, today=TODAY)
+        self.assertEqual([(f, m.split(":", 1)[0]) for f, m in found], [("docs/guide.md", "line 3"), ("docs/guide.md", "line 7"), ("docs/late.md", "line 13")])
+        self.assertIn("`tool gone` is no command", found[0][1])
+        found, _, _ = doc_check.check(self.root, {"reach": [], **config, "commands_from": [sys.executable, "-c", "print('health tweaks vault gone vanished')"]}, today=TODAY)
+        self.assertEqual(found, [])
+        found, _, _ = doc_check.check(self.root, {"reach": [], **config, "commands_from": "missing.txt"}, today=TODAY)
+        self.assertEqual([f for f, _ in found], ["missing.txt"])
+        self.assertEqual(findings(self.root, {"command_prefix": "tool"})[0], [])
+
     def test_state_header(self):
         write(self.root, {"docs/handbook/apps.md": STATE_PAGE})
         found, _, _ = findings(self.root, {"state": ["docs/handbook/"]})

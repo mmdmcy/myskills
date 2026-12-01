@@ -43,6 +43,14 @@ glob or `<name>` placeholder expands against the root):
     [[only_in]]                          # one home per fact: the pattern may appear only in files,
     pattern = "KVK \\\\d{8}"              # the frozen, decisions and archive folders and the changelog;
     files = ["docs/handbook/legal.md"]   # any other .md that matches is a finding
+    reach_from = "docs/README.md"        # with reach: every page is reached by a chain of links from this one
+    indexes = ["docs/decisions/README.md"]   # each links every other page in its own folder
+    command_prefix = "mytool"            # `mytool WORD` in code (a span, or a line of a fenced block, its
+    commands_from = "docs/commands.txt"  # `#` comment left out) where a command starts: WORD is one of the
+                                         # words of this file, or of a command's output (a list, run in the
+                                         # root: ["mytool", "words"])
+    history = ["docs/decisions/"]        # pages kept as written, which name the commands of their day;
+                                         # so is a page with `> Out of date:` in its first 10 lines
 """
 
 import argparse
@@ -74,6 +82,10 @@ SUPERSEDED = re.compile(r"Superseded by\b(.*)")
 NUMBER = re.compile(r"(?<![\d-])(\d{4})(?![\d-])")
 ADR = re.compile(r"\bADR \d{4}\b")
 EVERY = re.compile(r"^every (\d+) (day|week|month)s?\b")
+# A command line starts at the start of a span or line, after a shell
+# operator, `$`, `!` or sudo: `sudo -u tool sh` (an account) is no command.
+COMMAND_START = r"(?:^|[;&|(]\s*|[$!]\s*|\bsudo\s+)"
+OUT_OF_DATE = "> Out of date:"
 SKIP_DIRS = {".git", "node_modules", "target", "vendor", "dist", "build", ".next", ".claude"}
 
 
@@ -203,6 +215,66 @@ def git_touched(root, staged):
     return relative(root, (Path(top[0]) / line for line in lines if line))
 
 
+def reachable(edges, start):
+    """The pages a chain of links from start reaches, start included."""
+    seen, todo = {start}, [start]
+    while todo:
+        for target in edges.get(todo.pop(), ()):
+            if target not in seen:
+                seen.add(target)
+                todo.append(target)
+    return seen
+
+
+def code_pieces(text):
+    """(line number, code) for each code span and each line of a fenced block
+    (its `#` comment left out)."""
+    fenced = False
+    for number, line in enumerate(text.splitlines(), 1):
+        if line.lstrip().startswith("```"):
+            fenced = not fenced
+            continue
+        if fenced:
+            yield number, line.split(" #", 1)[0].strip()
+            continue
+        for span in re.findall(r"`([^`\n]+)`", line):
+            yield number, span.strip()
+
+
+def known_commands(root, source):
+    """The words of a file (a path) or of a command's output (a list), or an error."""
+    try:
+        if isinstance(source, list):
+            return subprocess.run(source, capture_output=True, text=True, timeout=120, cwd=root, check=True).stdout.split(), None
+        return (root / source).read_text().split(), None
+    except (subprocess.SubprocessError, OSError) as error:
+        return None, str(error)
+
+
+def check_commands(root, config, files, found):
+    """Every `PREFIX WORD` a page names in code is a command (commands_from)."""
+    prefix, source = config.get("command_prefix"), config.get("commands_from")
+    if not prefix or not source:
+        return
+    words, error = known_commands(root, source)
+    if words is None:
+        found.append((str(source), f"could not list the commands (commands_from): {error}"))
+        return
+    known = set(words)
+    history = config.get("history", [])
+    pattern = re.compile(COMMAND_START + re.escape(prefix) + r"(?:\.exe)?\s+([a-z][a-z0-9-]*)")
+    for rel, path in sorted(files.items()):
+        if any(rel.startswith(folder) for folder in history):
+            continue
+        text = path.read_text(errors="replace")
+        if any(line.startswith(OUT_OF_DATE) for line in text.splitlines()[:HEADER_LINES]):
+            continue
+        for number, code in code_pieces(text):
+            for word in pattern.findall(code):
+                if word not in known:
+                    found.append((rel, f"line {number}: `{prefix} {word}` is no command ({source}): name the one that replaced it, or put `{OUT_OF_DATE} ...` at the top of a page about a removed one"))
+
+
 def check_structure(root, config, found, notices, triggers, staged, today):
     """The config-driven structure rules; each runs only when its key is set."""
     folder_readme = {}
@@ -297,6 +369,15 @@ def check_structure(root, config, found, notices, triggers, staged, today):
         for name in names:
             if name not in text:
                 found.append((index, f"does not link {name}"))
+    for index in config.get("indexes", []):
+        if not (root / index).exists():
+            found.append((index, "missing: an index named under indexes"))
+            continue
+        folder = (root / index).parent
+        targets = {(folder / t.split("#", 1)[0]).resolve() for t in LINK.findall((root / index).read_text(errors="replace"))}
+        for page in sorted(folder.glob("*.md")):
+            if page.name not in ("README.md", "TEMPLATE.md") and page.resolve() not in targets and page.resolve() != (root / index).resolve():
+                found.append((index, f"does not link {page.name}"))
     changelog = config.get("changelog")
     if changelog:
         touched = git_touched(root, staged)
@@ -330,8 +411,9 @@ def check(root, config, fix=False, fixed=None, staged=False, today=None):
     patterns = config.get("patterns", False)
     reach = [("" if r in (".", "./") else r.rstrip("/") + "/") for r in config.get("reach", ["docs/"])]
     files = dict((rel, path) for path, rel in markdown_files(root, skip))
-    linked = set()
+    edges = {}
     for rel, path in files.items():
+        edge = edges.setdefault(rel, set())
         text = path.read_text(errors="replace")
         # splitlines: a final newline does not count as one more line.
         lines = text.splitlines()
@@ -357,11 +439,11 @@ def check(root, config, fix=False, fixed=None, staged=False, today=None):
             for named in (CODE_PATTERN if patterns else CODE_PATH).findall(line):
                 for base in (path.parent, root):
                     if "*" in named or "<" in named:
-                        linked |= relative(root, expand(base, [named]))
+                        edge |= relative(root, expand(base, [named]))
                         continue
                     candidate = (base / named).resolve()
                     if candidate.exists():
-                        linked |= relative(root, [candidate])
+                        edge |= relative(root, [candidate])
             for target in LINK.findall(line):
                 if re.match(r"^[a-z][a-z0-9+.-]*:", target) or target.startswith("#"):
                     continue
@@ -370,17 +452,24 @@ def check(root, config, fix=False, fixed=None, staged=False, today=None):
                     continue
                 if patterns and ("*" in clean or "<" in clean):
                     matches = relative(root, expand(path.parent, [clean]))
-                    linked |= matches
+                    edge |= matches
                     if not matches:
                         found.append((rel, f"line {number}: link to {target}, which matches nothing"))
                     continue
                 resolved = (path.parent / clean).resolve()
-                linked |= relative(root, [resolved])
+                edge |= relative(root, [resolved])
                 if not resolved.exists():
                     found.append((rel, f"line {number}: link to {target}, which does not exist"))
+    linked = set().union(*edges.values())
+    start = config.get("reach_from")
+    reached = reachable(edges, start) if start else None
     for rel in files:
-        if any(rel.startswith(prefix) for prefix in reach) and kind_of(rel, config) == "page" and rel not in linked:
-            found.append((rel, "no other doc links to it: add its line to the index or doc map"))
+        if any(rel.startswith(prefix) for prefix in reach) and kind_of(rel, config) == "page":
+            if rel not in linked:
+                found.append((rel, "no other doc links to it: add its line to the index or doc map"))
+            elif reached is not None and rel not in reached:
+                found.append((rel, f"no chain of links from {start} reaches it: link it from a page that one reaches"))
+    check_commands(root, config, files, found)
     open_list = config.get("open_list")
     # Its size is checked only by the repository that holds it: one list, one
     # check (2026-11-04: one long list failed three repositories' tests).
