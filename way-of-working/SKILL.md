@@ -133,7 +133,7 @@ The order of work, step by step, is in [references/order-of-work.md](references/
 - A file for another AI or a colleague's tool is one plain text file.
 - Commit messages: `area: what changed`, 50 characters at most, imperative or a plain fact, no period, no quotes.
   Put the why and what is still open in a body wrapped at 72, only when the diff does not show it.
-  Write as the author: a commit never names or quotes the owner.
+  Write as the author: a commit never names or quotes the owner. The full rules: [references/commit-style.md](references/commit-style.md).
 
 ## Where things live
 
