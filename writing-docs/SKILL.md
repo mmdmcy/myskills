@@ -61,7 +61,8 @@ Reference pages share one skeleton, like a man page or a cppreference page: Syno
 - Use a list for parallel items, a numbered list for steps in order, a table for items with the same fields. Do not chain clauses with semicolons. [ms-scan], [man-pages]
 - Use a code block for every command, then its output in its own block or the same one. Introduce each block with a sentence that ends in a colon. [g-code], [rust-book], [py-tut], [rails-gs]
 - Headings: sentence case, no period. A task heading starts with a verb ("Add a device"); a concept heading is a noun phrase ("Data boundary"). No "-ing" first word. [g-head], [ms-tips]
-- One topic per page. A page longer than one screen of headings gets a contents line. [ms-scan], [nygard]
+- One topic per page, as long as the topic needs: split by subject, never by length. Python's `pathlib` page runs 2,356 lines, Effective Go 3,278, Apple's launchd chapter 1,158; a Rust function's page runs 51. A line cap cuts the details a reader came for. [py-pathlib], [eff-go], [apple], [rust-std]
+- A page longer than one screen of headings gets a contents line. [ms-scan], [nygard]
 
 ## Terms and examples
 

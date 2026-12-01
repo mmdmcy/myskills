@@ -11,8 +11,9 @@ Exit 2: the config or the root could not be read. Exit 4: no findings, but
 notices (a reference page whose re-check is due).
 
 Without a config the model's defaults apply (references/doc-model.md):
-root AGENTS.md/CLAUDE.md 150 lines, package AGENTS.md 60, other docs 400,
-a contents list past 100 lines, every relative link resolves, every page under
+root AGENTS.md/CLAUDE.md 150 lines, package AGENTS.md 60 (both loaded
+by every session), other pages as long as their topic needs (split by topic,
+never by length), a contents list past 100 lines, every relative link resolves, every page under
 docs/ is linked from somewhere. A `docs-check.toml` in the root may set:
 
     index = "docs/handbook.md"          # 200 lines
@@ -55,7 +56,7 @@ import tomllib
 from datetime import date
 from pathlib import Path
 
-LIMITS = {"root": 150, "package": 60, "index": 200, "open": 110, "page": 400}
+LIMITS = {"root": 150, "package": 60, "index": 200, "open": 110, "page": 0}  # 0: none
 CONTENTS_FROM = 100
 HEADER_LINES = 10
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
@@ -336,7 +337,7 @@ def check(root, config, fix=False, fixed=None, staged=False, today=None):
         lines = text.splitlines()
         kind = kind_of(rel, config)
         limit = LIMITS[kind]
-        if rel not in no_limit and len(lines) > limit:
+        if limit and rel not in no_limit and len(lines) > limit:
             found.append((rel, f"{len(lines)} lines, over the {kind} limit of {limit}: split it by topic and leave one line with a link"))
         head = "\n".join(lines[:25]).lower()
         if rel.startswith("docs/") and kind == "page" and rel not in no_limit and len(lines) > CONTENTS_FROM and "contents" not in head:
