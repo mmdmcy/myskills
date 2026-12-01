@@ -9,7 +9,7 @@ These are the rules for every coding agent that works for one person, the owner,
 The owner decides and approves.
 The owner's own facts (devices, accounts, repositories, the open list's path) live in a rules file of the owner's own: [references/owner-rules-template.md](references/owner-rules-template.md).
 Where that file and this skill differ, the owner's file wins.
-The order of work, step by step, is in [references/order-of-work.md](references/order-of-work.md).
+The order of work, step by step, is in [references/order-of-work.md](references/order-of-work.md): it adds to these rules the detail each step needs, and does not repeat them.
 
 ## Start
 
