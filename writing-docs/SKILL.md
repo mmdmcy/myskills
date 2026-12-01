@@ -5,7 +5,7 @@ description: How to write documentation so it reads like the docs of Python, Go,
 
 # Writing docs
 
-Contents: [Kinds of page](#kinds-of-page) · [Voice](#voice) · [No people, no story](#no-people-no-story) · [Dates and versions](#dates-and-versions) · [Reasons](#reasons) · [Shape](#shape) · [Terms and examples](#terms-and-examples) · [Decision record template](#decision-record-template) · [Before and after](#before-and-after) · [Sources](#sources)
+Contents: [Kinds of page](#kinds-of-page) · [Voice](#voice) · [No people, no story](#no-people-no-story) · [Dates and versions](#dates-and-versions) · [Reasons](#reasons) · [Coverage](#coverage) · [Shape](#shape) · [Terms and examples](#terms-and-examples) · [Decision record template](#decision-record-template) · [Before and after](#before-and-after) · [Sources](#sources)
 
 This skill sets the style for every documentation page: README, guides, reference, explanations and decision records.
 The examples come from lmice, a fleet tool; use your own project's names in their place.
@@ -54,6 +54,21 @@ Reference pages share one skeleton, like a man page or a cppreference page: Syno
 
 - A how-to or reference page says what to do and what happens. The reason goes in an explanation page or a decision record, and the page links to it. [dx-ref], [dx-how]
 - When a reason belongs on the page, give it one short "Why" section, not a clause in every sentence. [dx-exp]
+
+## Coverage
+
+Every feature or product answers six questions, each on the page that owns it, so a newcomer finds all six from the project's index:
+
+| Question | Where it is answered |
+| --- | --- |
+| What it is and does | Its README or reference page, first sentence. |
+| Why it exists, and why this way | A decision record (context, alternatives) or an explanation page. |
+| When: its state, dates, measurements | A state table in its README; dates on records and measurements; the changelog. |
+| Where its parts live | A path table in its README; the project index links the README. |
+| How to use, build and check it | A how-to page with the commands. |
+| Who | Version control and the records' Status lines only, never the page text (see [No people, no story](#no-people-no-story)). |
+
+Check the six before calling a feature done; a missing answer is a gap to fix the same day.
 
 ## Shape
 
