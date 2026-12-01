@@ -44,6 +44,7 @@ The order of work, step by step, is in [references/order-of-work.md](references/
   Never wait on `pgrep -f TEXT`: it finds its own shell.
 - Never edit another project's main checkout.
   Add a line to the open list naming whose it is, or use a worktree branch.
+- On a code host, never change a repository or organization the owner's rules do not name as the owner's own: a school's, an employer's or a customer's stays untouched, even where the owner has access.
 - Never make one product part of another.
   A tool integrates a product through a description of it, and the product's repository holds nothing of the tool.
 - Never move data that belongs to an employer or a customer onto another machine or repository.
