@@ -14,7 +14,7 @@ assumption instead).
 Write down, in this order:
 
 - what the user asked, in order, and what was delivered and verified (say what was checked
-  and what was not);
+  and what was not), each piece of work as a 5W+1H (step 5);
 - decisions made, and who made them (the user, a colleague, you);
 - what is unfinished, and the exact next step for each item;
 - what waits on the user: drafts to send, pushes to approve, questions a colleague must answer,
@@ -32,8 +32,18 @@ inferred stays marked as inferred.
   List uncommitted files and unpushed commits. Commit your own finished files and push them
   after you have double-checked and QA'd them, as the folder's rules allow (when the user has said pushing is fine after
   checks). Leave nothing unpushed only for want of the user's word.
-- Scripts or exports in your scratchpad that the next session needs: copy them into the
-  project in the place its conventions give them.
+- **No file left astray.** Every file the work used or made belongs in the project folder, in
+  the place its conventions give it (a topic folder, dates in the names the way the folder writes
+  them, old copies (`.bak`) in its place for old copies). Go through the conversation and collect them:
+  attachments and downloads the user pointed to (`Downloads`), files received from other people,
+  scripts and exports in your scratchpad that the next session needs (made generic: no
+  scratchpad paths inside), `.bak` copies lying in the project root, folders named for a
+  one-off date. Move what was the project's input (never delete it), copy what you made, fix
+  any links that pointed to the old place, and list each file in the folder's file overview.
+  A duplicate that is already in the project stays where it was and is named in the report,
+  for the user to remove. After this the project root holds only what its conventions put
+  there (2026-12-01: "since we used [the Excel] in my Downloads/ ... we should have it somewhere
+  in the folder here ... wrap up is supposed to wrap things up not leave dirty laundry hanging").
 - Nothing of yours left running: every background shell, monitor and subagent you started has
   ended or is stopped (a wait loop whose condition can no longer come true is killed).
 - Anything you left in a half state (a draft open in Outlook, a service you changed, a file
@@ -46,6 +56,8 @@ logbook, a timeline, a project sheet, an open-items file, a "where things stand"
 those. If the folder has no such place, add a dated section `## Where things stand (YYYY-MM-DD)`
 to its `AGENTS.md`, or create `HANDOFF.md` when there is none. Open items go to the owner's one
 open list, not into the handoff.
+
+The handoff carries the same 5W+1H of each piece of work as the report (step 5).
 
 The corrections from step 1 become one-line rules in the folder's `AGENTS.md` (its rules
 section), so the next session does not repeat the mistake. A new rules file is always
@@ -77,10 +89,21 @@ about how you work is a rule in the folder's `AGENTS.md` or in the skill that ow
 
 Reply with these headings and nothing else:
 
-- **Done** (verified) and **Done, not verified**
+- **Done** (verified) and **Done, not verified**: each piece of work of the session as a
+  5W+1H, one block per piece (a small fix after a delivery and a file tidy-up are pieces of
+  their own):
+  - **Who**: who asked, who did it, who approved or sent it;
+  - **What**: the change and what was delivered;
+  - **When**: date and time of each step (asked, made, put live, sent);
+  - **Where**: files, systems, links, folders;
+  - **Why**: the request, in the user's or requester's own words;
+  - **How**: the method, what was tested and how, and what was not.
+
+  Check each block against what was actually done before writing it (2026-12-01: "document
+  the 5 W questions so why what where etc and the how too so 5W+1H in /wrap up").
 - **Open** (with the next step each)
 - **Waiting on you**
-- **Where it is written** (file paths)
+- **Where it is written** (file paths), and **Files put in place** (each file moved or copied into the project, from where to where, and any duplicate left for the user to remove)
 - **Next time, just say:** for each next step, the few words the user will say to start it
   ("I'm home, do the handover"), checked: a new session reaches the right steps from those words
   alone, through what it loads at start. Never a line of files to paste.
