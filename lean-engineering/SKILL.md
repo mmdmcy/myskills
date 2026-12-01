@@ -65,7 +65,9 @@ now, and fix a problem at its cause once rather than patching it again.
    before it reaches a shell; never print secrets. Prefer one well-known,
    audited channel (SSH, WireGuard, OIDC) over a home-made one. Privacy
    hardening never turns off an update or security check: a version
-   lookup is not telemetry, and without it nobody hears of a fix.
+   lookup is not telemetry, and without it nobody hears of a fix. Put a
+   protection where the threat is: a gate a person must reach for every
+   time, which does not stop the real threat, is friction, not security.
 
 7. **Never destructive.** Changes add; a replaced file outside git (a
    system or settings file) is kept as `.bak-DATE`, while a file git tracks
@@ -87,7 +89,9 @@ now, and fix a problem at its cause once rather than patching it again.
 
 9. **Seamless developer experience.** No silent caps, truncation or
    timeouts that ignore what was asked; errors say what happened and the
-   exact next command. Names over addresses: nobody should need to know an
+   exact next command. A page never ends in a dead end: a locked, empty or
+   failed state shows its next step as a button or a command with a Copy
+   button, and a person never needs to know an internal route. Names over addresses: nobody should need to know an
    SSH alias or an IP to reach their own device. If doing it by hand feels
    easier than using the tool, the tool is missing a feature: add it.
 

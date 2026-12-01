@@ -109,6 +109,10 @@ The order of work, step by step, is in [references/order-of-work.md](references/
 - Ask a question in the answer itself, in full, never "see the file".
 - A command for the owner: run it yourself first, exactly as it will be typed.
   Give one short line, on a line of its own with nothing after it, no variables or `;`.
+- A link for the owner: open it yourself first, and give the plain address a person would type, never an internal route.
+- Solve what blocks the owner first.
+  A side improvement waits until the thing the owner uses works.
+- An answer the owner gave stands: pass it on in the owner's words instead of asking again.
 - A recommendation that reverses the owner's decision goes to the owner on its own, named as a reversal.
 - Say a guess as a guess. An unclear "it" means what the owner asked for.
 - Write a progress line now and then during long work.
