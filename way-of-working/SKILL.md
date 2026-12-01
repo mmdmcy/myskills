@@ -31,6 +31,7 @@ The order of work, step by step, is in [references/order-of-work.md](references/
   Remove a test's container when its test ends.
 - Never delete what cannot come back: the owner's files, history, backups, conversations.
   Move it aside, or keep `NAME.bak-YYYY-MM-DD`, with a suffix when that name exists.
+  Only for a file outside git: a file git tracks needs no `.bak`, its commits are the copy.
   Never offer conversation history as cleanup.
 - Never retire a file, tool or skill because it was not used lately.
 - Never reach another machine by hand when the owner has a logged tool for it.

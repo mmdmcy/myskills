@@ -61,8 +61,10 @@ now, and fix a problem at its cause once rather than patching it again.
    hardening never turns off an update or security check: a version
    lookup is not telemetry, and without it nobody hears of a fix.
 
-7. **Never destructive.** Changes add; replaced files are kept as
-   `.bak-DATE`; removals become commented-out or archived. Show the plan
+7. **Never destructive.** Changes add; a replaced file outside git (a
+   system or settings file) is kept as `.bak-DATE`, while a file git tracks
+   needs none, its commits are the copy; removals become commented-out or
+   archived. Show the plan
    before changing anything, and make every step safe to run twice.
 
 8. **Official and clean on every platform.** Use each platform's own,

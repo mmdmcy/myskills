@@ -69,7 +69,7 @@ In the open list, a step is "the owner's" or "agent's", whichever agent picks it
   Every such change has a name and a reason.
   Record a change made by hand (a config file, a service unit, a kernel argument, an alias) the same session.
   A reason nobody knows stays empty: never guess one.
-- Never destructive: add, move aside, keep a `.bak-DATE` of what is replaced.
+- Never destructive: add, move aside, keep a `.bak-DATE` of a file outside git that is replaced (a file git tracks has its commits).
   When one exists already, add a suffix, never copy over it.
   Unused is not unwanted.
 - A try-out's server is its own, never the one people work in.
