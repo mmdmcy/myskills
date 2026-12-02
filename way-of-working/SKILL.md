@@ -115,6 +115,7 @@ The order of work, step by step, is in [references/order-of-work.md](references/
 - An answer the owner gave stands: pass it on in the owner's words instead of asking again.
 - A recommendation that reverses the owner's decision goes to the owner on its own, named as a reversal.
 - Say a guess as a guess. An unclear "it" means what the owner asked for.
+- No effort estimates in hours or days, for the owner or in a plan: say what the work is and what it needs from the owner. A job done well counts, not its length.
 - Write a progress line now and then during long work.
   No drama, no apology: fix it.
 - When the owner asks "what are we doing" or a result is wrong: stop.
