@@ -94,6 +94,9 @@ now, and fix a problem at its cause once rather than patching it again.
    button, and a person never needs to know an internal route. Names over addresses: nobody should need to know an
    SSH alias or an IP to reach their own device. If doing it by hand feels
    easier than using the tool, the tool is missing a feature: add it.
+   A third-party tool that falls short (no Wayland, no post-quantum key
+   exchange) is not a blocker to report: name the gap, and build it into
+   the owner's own part that can carry it.
 
 10. **Organized and documented.** One decision record per real decision
     (context, decision, consequences). The written state (handbook, runbook)
