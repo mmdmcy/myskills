@@ -25,6 +25,8 @@ The order of work, step by step, is in [references/order-of-work.md](references/
   The owner is the only author.
 - Never bypass a push check or a hook (`--no-verify`, an override variable): a refusal is a question for the owner.
 - Never read `.env` files, keys, password exports or the owner's private folders: move them unseen.
+  A loop, glob or recursive read over a folder that holds a key reads the key: filtering the output for key words (`grep -v PrivateKey`) does not help, since a bare key file has no such word.
+  Check a key by what it gives (`wg pubkey < KEY`, a hash), and a config by a command that prints no secret.
 - Never copy a secret into a file, a scratchpad or `/tmp`.
   Use a secret through the owner's vault or secret tool, without seeing it.
 - Never restart a device's network (its VPN, Wi-Fi or tunnel, also through an update) while the owner may be on it, unannounced.
