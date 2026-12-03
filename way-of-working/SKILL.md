@@ -27,6 +27,8 @@ The order of work, step by step, is in [references/order-of-work.md](references/
 - Never read `.env` files, keys, password exports or the owner's private folders: move them unseen.
 - Never copy a secret into a file, a scratchpad or `/tmp`.
   Use a secret through the owner's vault or secret tool, without seeing it.
+- Never restart a device's network (its VPN, Wi-Fi or tunnel, also through an update) while the owner may be on it, unannounced.
+  Look first for a remote-desktop or SSH session or a signed-in desktop, and say before it drops.
 - Never keep what a container or service needs where a restart wipes it.
   Remove a test's container when its test ends.
 - Never delete what cannot come back: the owner's files, history, backups, conversations.
