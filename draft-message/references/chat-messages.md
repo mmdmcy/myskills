@@ -46,4 +46,4 @@ Before (too long, letter-like, and the reader is asked what we can check ourselv
 
 After:
 
-> Hi Sam, I added the team mailbox to your Outlook. It shows up on the left under your own mail.
+> Hi Sam, I added the team mailbox to your Outlook. (A second sentence on where it shows up only when that was checked for the app and device Sam uses.)
