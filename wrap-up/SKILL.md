@@ -28,6 +28,12 @@ inferred stays marked as inferred.
 
 ## 2. Check the state of the work
 
+- **Double-check what was delivered, before writing anything down.** For each piece of work of
+  the session, look at the real thing once more: the live page, the sent message in the sent
+  folder, the file where it was put, the command's output on the system it is for. Compare it
+  with what was asked, line by line. Fix what is wrong now; what cannot be checked is reported
+  under "Done, not verified" with the reason. A build, a preview or your own memory of having
+  done it is not a check.
 - `git fetch -q; git status -sb; git log --oneline @{u}..` in every repository you touched.
   List uncommitted files and unpushed commits. Commit your own finished files and push them
   after you have double-checked and QA'd them, as the folder's rules allow (when the user has said pushing is fine after
@@ -53,15 +59,30 @@ inferred stays marked as inferred.
 
 Follow the folder's `AGENTS.md` (a folder that still has only a `CLAUDE.md`: that file): a
 logbook, a timeline, a project sheet, an open-items file, a "where things stand" section. Update
-those. If the folder has no such place, add a dated section `## Where things stand (YYYY-MM-DD)`
-to its `AGENTS.md`, or create `HANDOFF.md` when there is none. Open items go to the owner's one
+those. If the folder has no such place, keep one section `## Where things stand` with its date
+in its `AGENTS.md` and overwrite it, or create `HANDOFF.md` when there is none. Open items go to the owner's one
 open list, not into the handoff.
 
 The handoff carries the same 5W+1H of each piece of work as the report (step 5).
 
-The corrections from step 1 become one-line rules in the folder's `AGENTS.md` (its rules
-section), so the next session does not repeat the mistake. A new rules file is always
-`AGENTS.md`, the name every coding agent reads. Keep the file's language and style.
+The corrections from step 1 become one-line rules in the folder's `AGENTS.md`, so the next
+session does not repeat the mistake. A new rules file is always `AGENTS.md`, the name every
+coding agent reads. Keep the file's language and style.
+
+- **A rule goes under its topic, never under the session's date.** Find the section the rule is
+  about (mail, a supplier, a system, a location). A rule that is already there is sharpened in
+  place, with the new date added; it is not written a second time. Never add a section named
+  after a session ("rules from the session of ..."): a file that grows by a section per session
+  is soon too long to be followed.
+- **The rules file stays short.** When it passes about 200 lines, move the rules of one topic to
+  a page of their own, named for the topic, and leave one line in `AGENTS.md` that says when to
+  read it. The rules that are broken most often stay at the top.
+- **The state of a topic is overwritten, its history is appended.** A topic that keeps changing
+  (a supplier, a location, a project) has one page that says how things are now: who is who,
+  what is decided and why, what waits on whom. Update that page in place. What happened and
+  when goes to the log. Never add a new dated "where things stand" section above the old ones.
+- **A day overview**, where the folder keeps one (its rules name the place): add this session's
+  work to today's entry, one line per piece of work, with for whom and its state.
 
 The user starts a new session with a plain sentence, never with a list of files to read
 (2026-11-16, after a wrap-up ended with such a line to paste). So each open item names its
