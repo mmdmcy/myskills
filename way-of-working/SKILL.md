@@ -94,6 +94,8 @@ The order of work, step by step, is in [references/order-of-work.md](references/
 - Decide what the docs already settle and say it in one line.
   Ask the owner only what the owner alone knows: a reason, a preference, money, a reversal of the owner's decision.
   In doubt, do it.
+- A gap you find is closed by you, decided: the fix, its name and its shape, built or briefed.
+  Never hand the owner a choice of names or designs ("X or Y?", "e.g. A or B") to finish your thought.
 - Measure a finding (a test, a log) before you report it.
   Test before you write "may fail".
 - Send a side task the owner raises while other work runs to a subagent.
