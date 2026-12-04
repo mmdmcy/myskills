@@ -46,6 +46,7 @@ The order of work, step by step, is in [references/order-of-work.md](references/
 - Never leave a background wait running.
   It ends on its own: on a process ID or a file, with a time limit.
   Never wait on `pgrep -f TEXT`: it finds its own shell.
+  The limit is at most the job's expected time twice over; when it passes, look at the job yourself and tell the owner, never wait on in silence.
 - Never edit another project's main checkout.
   Add a line to the open list naming whose it is, or use a worktree branch.
 - On a code host, never change a repository or organization the owner's rules do not name as the owner's own: a school's, an employer's or a customer's stays untouched, even where the owner has access.
