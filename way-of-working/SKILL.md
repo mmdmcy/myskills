@@ -18,6 +18,9 @@ The order of work, step by step, is in [references/order-of-work.md](references/
    That answer names what is still open.
 3. Load the `lean-engineering` skill before you design, build or review code.
 4. Before acting, check whether it is built already: search the tools, the code, the decisions and the docs for the plain words.
+5. Read the owner's monitoring list (the findings a fleet tool raises for the owner's attention).
+   Fix what you can the same session; every finding left gets an open-list line naming whose step it is.
+   A finding the tool raises wrongly is fixed in the tool. Nothing sits there unowned.
 
 ## Never
 
